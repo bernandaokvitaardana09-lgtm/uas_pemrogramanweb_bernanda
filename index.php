@@ -213,7 +213,7 @@ $result = mysqli_query($mysqli, $query);
 
 <div class="container">
     <div class="main-header">
-        <h2>Sistem Informasi Manajemen RS - Data Alat</h2>
+        <h2>Sistem Informasi Manajemen RS - Data Alat Kesehatan</h2>
     </div>
 
     <div class="top-bar">
