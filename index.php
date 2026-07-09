@@ -23,7 +23,7 @@ if ($search != '') {
         /* Pengaturan Dasar & Font */
         body { 
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #fbf7f8; /* Background putih dengan sedikit tint pink hangat */
+            background-color: #fbf7f8; 
             color: #4a3b3d; 
             margin: 0; 
             padding: 0; 
@@ -36,10 +36,10 @@ if ($search != '') {
             padding: 30px; 
             background: #ffffff; 
             border-radius: 12px; 
-            box-shadow: 0 4px 15px rgba(219, 148, 161, 0.15); /* Shadow berwarna pink lembut */
+            box-shadow: 0 4px 15px rgba(219, 148, 161, 0.15); 
         }
         
-        /* Judul Aplikasi (Warna Plum/Maroon Feminin) */
+        /* Judul Aplikasi */
         .main-header {
             margin-top: 0;
             margin-bottom: 25px;
@@ -48,7 +48,7 @@ if ($search != '') {
             font-weight: 600;
         }
 
-        /* Navigasi Atas (Tombol Tambah & Kolom Cari) */
+        /* Navigasi Atas */
         .top-bar { 
             display: flex; 
             justify-content: space-between; 
@@ -56,7 +56,7 @@ if ($search != '') {
             margin-bottom: 20px; 
         }
         
-        /* Style Tombol Tambah Alat (Warna Dusty Pink/Rose) */
+        /* Style Tombol Tambah Alat */
         .btn-tambah { 
             background-color: #d17a8c; 
             color: white; 
@@ -88,7 +88,7 @@ if ($search != '') {
             border-color: #d17a8c;
         }
         .btn-cari { 
-            background-color: #8c5265; /* Warna Deep Plum */
+            background-color: #8c5265; 
             color: white; 
             padding: 9px 18px; 
             border: none; 
@@ -102,7 +102,7 @@ if ($search != '') {
             background-color: #6b3e4c;
         }
         
-        /* --- DESAIN TABEL TEMA PEREMPUAN (ROSE GOLD / PASTEL) --- */
+        /* --- DESAIN TABEL --- */
         table { 
             width: 100%; 
             border-collapse: collapse; 
@@ -110,7 +110,6 @@ if ($search != '') {
             font-size: 15px; 
         }
         
-        /* Kolom Header Berwarna Berry / Rose Elegant */
         table th { 
             background-color: #a65b6f; 
             color: #ffffff; 
@@ -123,45 +122,68 @@ if ($search != '') {
             border-bottom: 3px solid #8c4558;
         }
         
-        /* Isian data tabel */
         table td { 
             padding: 14px; 
             border-bottom: 1px solid #f2e4e7; 
             color: #594649;
+            vertical-align: middle;
         }
         
-        /* Nama alat dibuat tebal */
         .device-name {
             font-weight: 600;
             color: #3b2a2c;
         }
         
-        /* Efek Zebra-Striping (Baris Genap Berwarna Pink Soft Pastel) */
         table tr:nth-child(even) { 
             background-color: #fdf2f4; 
         }
         
-        /* Efek Hover (Baris menyala soft rose saat disorot) */
         table tr:hover { 
             background-color: #fae4e8; 
             transition: background-color 0.15s ease-in-out; 
         }
 
-        /* Tombol Aksi */
-        .btn-edit { 
-            color: #a65b6f; 
-            text-decoration: none; 
-            font-weight: 600; 
+        /* --- PERUBAHAN BARU: DESAIN TOMBOL AKSI PREMIUM --- */
+        .action-container {
+            display: flex;
+            gap: 8px;
         }
-        .btn-edit:hover { text-decoration: underline; }
+
+        .btn-action-edit { 
+            display: inline-block;
+            background-color: #fae4e8; /* Pink pastel terang */
+            color: #a65b6f; /* Teks Rose */
+            padding: 7px 16px;
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 13px;
+            border-radius: 6px;
+            border: 1px solid #ebaec0;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-action-edit:hover { 
+            background-color: #a65b6f;
+            color: #ffffff;
+            box-shadow: 0 3px 8px rgba(166, 91, 111, 0.3);
+        }
         
-        .btn-delete { 
-            color: #c44555; 
+        .btn-action-delete { 
+            display: inline-block;
+            background-color: #fff0f1; /* Merah soft pastel */
+            color: #c44555; /* Teks merah tegas */
+            padding: 7px 16px;
             text-decoration: none; 
-            font-weight: 600; 
-            margin-left: 12px; 
+            font-weight: bold; 
+            font-size: 13px;
+            border-radius: 6px;
+            border: 1px solid #f5c2c7;
+            transition: all 0.2s ease-in-out;
         }
-        .btn-delete:hover { text-decoration: underline; }
+        .btn-action-delete:hover { 
+            background-color: #c44555;
+            color: #ffffff;
+            box-shadow: 0 3px 8px rgba(196, 69, 85, 0.3);
+        }
 
         /* Footer Copyright */
         .footer-credit { 
@@ -195,12 +217,11 @@ if ($search != '') {
                 <th>Tahun</th>
                 <th>Merek</th>
                 <th>Lokasi</th>
-                <th>Aksi</th>
+                <th style="width: 170px;">Aksi</th>
             </tr>
         </thead>
         <tbody>
             <?php
-            // Looping data dari database ke baris tabel HTML
             if (mysqli_num_rows($result) > 0) {
                 while($user_data = mysqli_fetch_array($result)) {
                     echo "<tr>";
@@ -209,13 +230,14 @@ if ($search != '') {
                     echo "<td>".$user_data['merek']."</td>";
                     echo "<td>".$user_data['lokasi']."</td>";
                     echo "<td>
-                            <a href='edit.php?id=$user_data[id]' class='btn-edit'>Edit</a>
-                            <a href='delete.php?id=$user_data[id]' class='btn-delete' onclick='return confirm(\"Yakin ingin menghapus data alat ini?\")'>Delete</a>
+                            <div class='action-container'>
+                                <a href='edit.php?id=$user_data[id]' class='btn-action-edit'>Edit</a>
+                                <a href='delete.php?id=$user_data[id]' class='btn-action-delete' onclick='return confirm(\"Yakin ingin menghapus data alat ini?\")'>Delete</a>
+                            </div>
                           </td>";
                     echo "</tr>";
                 }
             } else {
-                // Tampilan jika hasil pencarian/tabel kosong
                 echo "<tr><td colspan='5' style='text-align: center; color: #b59fa3; padding: 30px;'>Belum ada data alat kesehatan yang tersedia.</td></tr>";
             }
             ?>
